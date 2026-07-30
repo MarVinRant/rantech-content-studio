@@ -1,0 +1,20 @@
+import { toPng } from 'html-to-image';
+import type { StudioProject } from './types';
+
+export type CapturedImage={filename:string;dataUrl:string};
+type ZipEntry={path:string;data:Uint8Array};
+
+export function slugify(value:string){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'projeto'}
+export function imageFilename(project:StudioProject,index:number){return `${slugify(project.name)}_${String(index+1).padStart(2,'0')}-de-${String(project.slides.length).padStart(2,'0')}.png`}
+async function prepareImages(node:HTMLElement){await document.fonts.ready;await Promise.all(Array.from(node.querySelectorAll('img')).map(image=>image.complete?Promise.resolve():image.decode()))}
+export async function captureNode(node:HTMLElement,project:StudioProject,index:number):Promise<CapturedImage>{await prepareImages(node);const theme=project.slides[index]?.theme;const dataUrl=await toPng(node,{width:node.offsetWidth,height:node.offsetHeight,pixelRatio:1,cacheBust:true,backgroundColor:theme==='light'?'#f7f9fc':'#071827'});return{filename:imageFilename(project,index),dataUrl}}
+function download(href:string,filename:string){const link=document.createElement('a');link.href=href;link.download=filename;link.click()}
+export async function exportNode(node:HTMLElement,project:StudioProject,index:number){const image=await captureNode(node,project,index);download(image.dataUrl,image.filename);return image.dataUrl}
+function dataUrlBytes(dataUrl:string){const base64=dataUrl.slice(dataUrl.indexOf(',')+1);const binary=atob(base64);return Uint8Array.from(binary,char=>char.charCodeAt(0))}
+const crcTable=Array.from({length:256},(_,n)=>{let crc=n;for(let bit=0;bit<8;bit++)crc=(crc&1)?0xedb88320^(crc>>>1):crc>>>1;return crc>>>0});
+function crc32(data:Uint8Array){let crc=0xffffffff;for(const byte of data)crc=crcTable[(crc^byte)&0xff]^(crc>>>8);return(crc^0xffffffff)>>>0}
+function u16(value:number){return [value&255,(value>>>8)&255]}
+function u32(value:number){return [value&255,(value>>>8)&255,(value>>>16)&255,(value>>>24)&255]}
+function concat(parts:Uint8Array[]){const size=parts.reduce((sum,part)=>sum+part.length,0);const result=new Uint8Array(size);let offset=0;for(const part of parts){result.set(part,offset);offset+=part.length}return result}
+export function buildZip(entries:ZipEntry[]){const encoder=new TextEncoder();const local:Uint8Array[]=[];const central:Uint8Array[]=[];let offset=0;for(const entry of entries){const name=encoder.encode(entry.path);const checksum=crc32(entry.data);const header=Uint8Array.from([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(checksum),...u32(entry.data.length),...u32(entry.data.length),...u16(name.length),...u16(0)]);local.push(header,name,entry.data);const directory=Uint8Array.from([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(checksum),...u32(entry.data.length),...u32(entry.data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset)]);central.push(directory,name);offset+=header.length+name.length+entry.data.length}const localData=concat(local);const centralData=concat(central);const end=Uint8Array.from([...u32(0x06054b50),...u16(0),...u16(0),...u16(entries.length),...u16(entries.length),...u32(centralData.length),...u32(localData.length),...u16(0)]);return concat([localData,centralData,end])}
+export function downloadProjectZip(images:CapturedImage[],project:StudioProject){const slug=slugify(project.name);const entries=images.map(image=>({path:`${slug}/${image.filename}`,data:dataUrlBytes(image.dataUrl)}));const blob=new Blob([buildZip(entries) as BlobPart],{type:'application/zip'});const url=URL.createObjectURL(blob);download(url,`${slug}.zip`);setTimeout(()=>URL.revokeObjectURL(url),0)}

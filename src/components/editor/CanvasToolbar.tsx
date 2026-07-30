@@ -1,0 +1,3 @@
+﻿import { Expand,ZoomIn,ZoomOut } from 'lucide-react';
+
+export function CanvasToolbar({scale,percent,setZoom,openFullscreen}:{scale:number;percent:number;setZoom:(zoom:number|null)=>void;openFullscreen:()=>void}){return <div className="canvas-toolbar"><button aria-label="Diminuir zoom" onClick={()=>setZoom(Math.max(.15,scale-.1))}><ZoomOut/></button><output>{percent}%</output><button aria-label="Aumentar zoom" onClick={()=>setZoom(Math.min(1.5,scale+.1))}><ZoomIn/></button><span/><button onClick={()=>setZoom(null)}>Ajustar à tela</button><button onClick={()=>setZoom(1)}>100%</button><button onClick={openFullscreen}><Expand/>Tela cheia</button></div>}

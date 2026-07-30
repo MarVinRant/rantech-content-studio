@@ -1,0 +1,6 @@
+import type { StudioProject } from './types';
+const DB='rantech-content-studio'; const STORE='projects';
+function open(){return new Promise<IDBDatabase>((resolve,reject)=>{const request=indexedDB.open(DB,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(STORE))request.result.createObjectStore(STORE,{keyPath:'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
+export async function listProjects(){const db=await open();return new Promise<StudioProject[]>((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve((r.result as StudioProject[]).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)));r.onerror=()=>reject(r.error);});}
+export async function saveProject(project:StudioProject){const db=await open();return new Promise<void>((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(project);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
+export async function deleteProject(id:string){const db=await open();return new Promise<void>((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}

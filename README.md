@@ -1,76 +1,140 @@
-# RanTech Content Studio v1.1
+# RanTech Content Studio
 
-Aplicação interna, local-first e orientada por templates para criar posts, carrosséis e stories consistentes com a RanTech. A versão técnica atual é `1.1.3`; V1.2 está reservada para Product Experience.
+> Uma ferramenta criada para transformar a estratégia de conteúdo da RanTech em uma operação visual consistente, rápida e reutilizável.
+
+[Acessar a aplicação](https://rantech-content-studio.vercel.app) · [Documentação do produto](DOCUMENTATION_INDEX.md) · [Roadmap](ROADMAP.md)
+
+![Biblioteca do RanTech Content Studio](docs/screenshots/sprint2-after-library.png)
+
+## Por que este projeto existe
+
+O RanTech Content Studio nasceu em um momento muito específico da minha jornada: depois de estruturar a marca, os processos e os produtos da RanTech, chegou a hora de colocar a empresa no mercado, produzir conteúdo e conversar com clientes reais.
+
+Eu precisava criar posts, carrosséis e stories com consistência, mas não queria depender de um processo manual diferente a cada publicação. Em vez de adaptar a identidade da marca a uma ferramenta genérica, decidi construir uma ferramenta própria, guiada pelos templates e pelas regras visuais da RanTech.
+
+Este projeto representa essa transição: sair apenas do planejamento e transformar uma necessidade real do negócio em um produto funcional.
+
+## O que é o Content Studio
+
+O Content Studio é uma aplicação web local-first para criar peças sociais estruturadas. O usuário escolhe o formato, o objetivo visual e o tema; a ferramenta cuida da composição e mantém o resultado alinhado à marca.
+
+Atualmente, ele permite:
+
+- criar posts, carrosséis e stories;
+- trabalhar com formatos para feed vertical, feed quadrado e story;
+- utilizar dez famílias de templates;
+- alternar entre os temas Navy e Light;
+- editar conteúdo estruturado e utilizar imagens próprias;
+- organizar projetos em uma biblioteca local;
+- salvar os dados no navegador por meio de IndexedDB;
+- importar e exportar projetos em JSON;
+- exportar uma tela em PNG ou um carrossel completo em ZIP.
+
+## Uma ferramenta que também é um case
+
+O Content Studio não foi desenvolvido apenas como exercício técnico. Ele já está sendo usado para criar os conteúdos da própria RanTech.
+
+Isso permite validar o produto em uma situação real: cada publicação revela o que funciona, o que pode ser simplificado e quais melhorias realmente merecem entrar no roadmap. Em vez de evoluir somente com hipóteses, a próxima versão será orientada pelo uso.
+
+![Editor do RanTech Content Studio](docs/screenshots/sprint2-after-editor.png)
+
+## Decisões de produto
+
+Algumas escolhas definem a identidade do projeto:
+
+- **Local-first:** os projetos permanecem no navegador, sem exigir conta ou backend.
+- **Estrutura antes de liberdade total:** os templates ajudam a preservar clareza e consistência.
+- **Uma única fonte visual:** preview, PNG e ZIP usam o mesmo `SocialCanvas`.
+- **Marca como sistema:** cores, componentes, logos e regras editoriais fazem parte do produto.
+- **Evolução incremental:** novas funcionalidades só avançam quando possuem escopo, critérios e validação.
+
+## Tecnologias
+
+- React 19
+- TypeScript
+- Vite
+- Zod
+- IndexedDB
+- html-to-image
+- Vitest e Testing Library
+- Playwright
+- ESLint
+- Vercel
+
+## Qualidade e arquitetura
+
+A versão atual possui TypeScript em modo estrito, lint, testes de unidade, testes de componentes, fluxos E2E e build de produção validado.
+
+A arquitetura preserva contratos importantes:
+
+- `SocialCanvas` é compartilhado pelo preview e pelas exportações;
+- entradas JSON são validadas com Zod;
+- projetos existentes mantêm compatibilidade com o schema atual;
+- persistência, templates e exportação permanecem separados;
+- não existe dependência de backend, autenticação ou IA na versão atual.
+
+## Estado atual
+
+O produto está na versão técnica `1.1.3` e já se encontra publicado para uso e validação.
+
+Esta versão é funcional, mas ainda possui pendências conhecidas documentadas em [STATUS.md](STATUS.md), incluindo correções de encoding e responsividade previstas para o patch `1.1.4`. A intenção é mostrar o projeto como ele realmente é: um produto utilizável, com engenharia organizada e evolução transparente.
+
+## Próximos passos
+
+O foco imediato é usar a ferramenta na rotina de conteúdo da RanTech e concluir o patch corretivo `1.1.4`.
+
+Depois disso, a V1.2 será dedicada à experiência do produto, com itens em avaliação como:
+
+- autosave e indicação de alterações;
+- experiência responsiva com drawers e menu mobile;
+- thumbnails reais na biblioteca;
+- progresso e cancelamento de exportações;
+- melhorias de acessibilidade;
+- testes de regressão visual;
+- organização interna para facilitar novas evoluções.
+
+Backend, colaboração, sincronização em nuvem e inteligência artificial pertencem a uma etapa futura e ainda não fazem parte do produto entregue.
 
 ## Executar localmente
 
 Requisitos: Node.js 20+ e pnpm 9+.
 
-    pnpm install
-    pnpm dev
+```bash
+pnpm install
+pnpm dev
+```
 
-## Qualidade e build
+### Verificações de qualidade
 
-    pnpm lint
-    pnpm test
-    pnpm exec playwright install chromium
-    pnpm test:e2e
-    pnpm build
+```bash
+pnpm lint
+pnpm test
+pnpm exec playwright install chromium
+pnpm test:e2e
+pnpm build
+```
 
-A saída de produção fica em `dist`.
+A saída de produção é gerada em `dist/`.
 
-## Funcionamento
+## Documentação
 
-1. Crie ou abra um projeto na biblioteca.
-2. Escolha formato, objetivo visual e tema.
-3. Edite o conteúdo estruturado e, quando aplicável, envie uma imagem.
-4. Organize as telas e revise o preview.
-5. Salve localmente ou use JSON como backup.
-6. Exporte a tela ativa em PNG ou o projeto completo em ZIP.
+O projeto possui uma documentação própria para preservar decisões e permitir que desenvolvedores ou agentes de IA retomem o contexto sem depender do histórico de conversas.
 
-O ZIP segue a estrutura `slug-do-projeto/slug-do-projeto_01-de-05.png` e é baixado como `slug-do-projeto.zip`.
+- [Índice geral](DOCUMENTATION_INDEX.md)
+- [Especificação do produto](PRODUCT_SPECIFICATION.md)
+- [Regras do produto](PRODUCT_RULES.md)
+- [Memória do projeto](PROJECT_MEMORY.md)
+- [Status atual](STATUS.md)
+- [Decisões técnicas](TECHNICAL_DECISIONS.md)
+- [Roadmap](ROADMAP.md)
+- [Backlog](BACKLOG.md)
 
-## Arquitetura
+## Sobre a RanTech
 
-- `src/App.tsx`: coordenação de projeto, persistência e exportação.
-- `src/components`: biblioteca, diálogo, editor, canvas e feedback.
-- `src/models.ts` e `src/types.ts`: contratos e schemas do domínio.
-- `src/db.ts`: persistência IndexedDB.
-- `src/templates.tsx`: registro de templates e `SocialCanvas`.
-- `src/export.ts`: captura PNG, nomenclatura e geração ZIP sem dependência externa.
-- `src/styles.css` e `src/studio.css`: canvas compartilhado e interface.
-- `tests/e2e`: regressão dos fluxos reais no navegador.
+A RanTech desenvolve soluções digitais para ajudar empresas a conquistar mais clientes e recuperar tempo para focar no que realmente importa.
 
-Preview, PNG e ZIP usam a mesma árvore `SocialCanvas`. Não há backend, autenticação, IA externa ou publicação social.
+O Content Studio é um dos primeiros produtos desse ecossistema — e também uma demonstração prática de como uma necessidade interna pode se transformar em software.
 
-## Templates
-
-Capa editorial, educacional, checklist, processo/roadmap, oferta, comparação, case, mockup, diagrama simples e CTA/encerramento.
-
-## Limitações
-
-- Imagens são armazenadas como Data URLs e limitadas a 8 MB.
-- ZIP usa armazenamento sem compressão interna; PNG já é um formato comprimido e isso evita dependência adicional.
-- Crop usa ponto focal e `cover`.
-- Segoe UI depende da instalação do sistema e fallbacks nativos.
-- Evidências são avisos editoriais, não verificação automática.
-
-## Evolução
-
-As Sprints 1, 2 e 3 compõem V1.1. Consulte `TECHNICAL_DECISIONS.md` antes de iniciar V1.2 Product Experience.
-
-## Documentação canônica
-
-- `PRODUCT_RULES.md`: invariantes.
-- `PRODUCT_SPECIFICATION.md`: escopo vigente.
-- `STATUS.md`: estado e pendências.
-- `ROADMAP.md`: direção futura não comprometida.
-- `PROJECT_MEMORY.md`: decisões entre Sprints.
-- `TECHNICAL_DECISIONS.md`: engenharia.
-- `CHANGELOG.md` e `RELEASE_NOTES.md`: histórico e impacto.
-- `AGENTS.md`: manutenção assistida.
-
-Documentos V1.0 em `../docs` são fundacionais ou históricos.
 ---
 
-[Índice geral](DOCUMENTATION_INDEX.md) · [Especificação](PRODUCT_SPECIFICATION.md) · [Regras](PRODUCT_RULES.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Decisões técnicas](TECHNICAL_DECISIONS.md)
+Desenvolvido por Marcos Rantigueri como parte da construção da RanTech.

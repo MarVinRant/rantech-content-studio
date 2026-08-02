@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { CSSProperties,RefObject } from 'react';
 import { X } from 'lucide-react';
 import { SocialCanvas } from '../../templates';
@@ -18,5 +18,6 @@ export function CanvasWorkspace({current,active,index,size,scale,percent,full,ca
   centerStage(editorStageRef.current);
   centerStage(fullscreenStageRef.current);
  },[active.id,full,scale,size.height,size.width]);
- return <><section className="preview-area"><div className="preview-stage" ref={editorStageRef}><div className="canvas-scaler manual" style={{'--canvas-w':size.width,'--canvas-h':size.height,'--manual-scale':scale} as CSSProperties}><SocialCanvas project={current} slide={active} index={index} exportRef={canvasRef}/></div></div><CanvasToolbar scale={scale} percent={percent} setZoom={setZoom} openFullscreen={openFullscreen}/></section>{full&&<div className="fullscreen-preview" role="dialog" aria-modal="true" aria-label="Preview em tela cheia"><button className="close-full" onClick={closeFullscreen}><X/>Fechar <kbd>ESC</kbd></button><div className="full-stage" ref={fullscreenStageRef}><div className="canvas-scaler manual" style={{'--canvas-w':size.width,'--canvas-h':size.height,'--manual-scale':Math.min((innerWidth-64)/size.width,(innerHeight-64)/size.height)} as CSSProperties}><SocialCanvas project={current} slide={active} index={index}/></div></div></div>}</>;
+ const canvasDimensions={'--canvas-w':`${size.width}px`,'--canvas-h':`${size.height}px`} as CSSProperties;
+ return <><section className="preview-area"><div className="preview-stage" ref={editorStageRef}><div className="canvas-scaler manual" style={{...canvasDimensions,'--manual-scale':scale} as CSSProperties}><SocialCanvas project={current} slide={active} index={index} exportRef={canvasRef}/></div></div><CanvasToolbar scale={scale} percent={percent} setZoom={setZoom} openFullscreen={openFullscreen}/></section>{full&&<div className="fullscreen-preview" role="dialog" aria-modal="true" aria-label="Preview em tela cheia"><button className="close-full" onClick={closeFullscreen}><X/>Fechar <kbd>ESC</kbd></button><div className="full-stage" ref={fullscreenStageRef}><div className="canvas-scaler manual" style={{...canvasDimensions,'--manual-scale':Math.min((innerWidth-64)/size.width,(innerHeight-64)/size.height)} as CSSProperties}><SocialCanvas project={current} slide={active} index={index}/></div></div></div>}</>;
 }

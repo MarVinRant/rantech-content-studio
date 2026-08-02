@@ -1,26 +1,25 @@
-﻿# Release Notes — v1.1.4
+# Release Notes — v1.1.5
 
-Patch de estabilidade para eliminar o recorte manual após exportação e tornar a edição visualmente previsível.
+Hotfix de preview: corrige a centralização real do canvas no editor.
 
 ## Corrigido
 
-- PNG individual e arquivos dentro do ZIP passam a sair no tamanho nativo do formato, sem a escala reduzida do editor.
-- O canvas permanece centralizado na área de edição, com 32 px de respiro superior e inferior.
-- “Ajustar à tela”, alteração de zoom, troca de tela e fullscreen recalculam a posição do canvas.
+- O canvas escalado passa a ocupar suas dimensões reais no layout, em vez de ser posicionado a partir de uma área de tamanho zero.
+- A peça fica centralizada horizontal e verticalmente no preview, com respiro de 32 px, em todos os formatos e níveis de zoom.
+- “Ajustar à tela” e fullscreen preservam o mesmo comportamento.
 
 ## Compatibilidade
 
-Nenhum schema, projeto existente, template, ativo de marca, JSON, nomenclatura de arquivo ou estrutura ZIP foi alterado.
+PNG, ZIP, schemas, projetos existentes, IndexedDB, JSON, templates, ativos de marca e nomes de arquivo permanecem inalterados.
 
-## Limitações conhecidas
+## Validação
 
-- O rótulo Comparação ainda possui problema de encoding.
-- Painéis laterais continuam com limitação responsiva abaixo de 1050 px.
-- Não há cobertura percentual ou regressão visual por baseline.
+- Build TypeScript/Vite concluído.
+- 7 testes E2E aprovados, incluindo a nova verificação de centro geométrico do canvas.
 
 ## Próximo passo
 
-A V1.2 permanece reservada para Product Experience, conforme `ROADMAP.md` e `BACKLOG.md`.
+A V1.2 segue reservada para Product Experience.
 
 ---
 

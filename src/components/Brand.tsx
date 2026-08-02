@@ -1,3 +1,3 @@
 export function BrandLogo({surface='light',compact=false}:{surface?:'light'|'dark';compact?:boolean}){return <img className={compact?'app-brand compact':'app-brand'} src={`/brand/logo-horizontal-${surface==='dark'?'light':'dark'}.svg`} alt="RanTech"/>}
 export function BrandSymbol({surface='light'}:{surface?:'light'|'dark'}){return <img className="app-symbol" src={`/brand/symbol-${surface==='dark'?'light':'dark'}.svg`} alt="" aria-hidden="true"/>}
-export function ProductFooter({compact=false}:{compact?:boolean}){return <footer className={compact?'product-footer compact':'product-footer'}><span>RanTech Content Studio</span><span>v1.1.4</span><span>© {new Date().getFullYear()} RanTech</span></footer>}
+export function ProductFooter({compact=false}:{compact?:boolean}){return <footer className={compact?'product-footer compact':'product-footer'}><span>RanTech Content Studio</span><span>v1.1.5</span><span>© {new Date().getFullYear()} RanTech</span></footer>}

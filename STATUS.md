@@ -1,15 +1,15 @@
-﻿# Status — RanTech Content Studio
+# Status — RanTech Content Studio
 
 ## Versão atual
 
-v1.1.4 — Patch de estabilidade de exportação e preview concluído em 02/08/2026.
+v1.1.5 — Hotfix de centralização real do preview concluído em 02/08/2026.
 
 As Sprints 1, 2 e 3 compõem a release V1.1. V1.2 permanece reservada para Product Experience.
 
 ## Estado entregue
 
 - PNG individual e ZIP exportam a composição no tamanho nativo do formato, sem herdar o zoom do editor.
-- Preview, modo “Ajustar à tela” e fullscreen centralizam o canvas com respiro de 32 px.
+- Preview, modo “Ajustar à tela” e fullscreen centralizam o canvas pelo centro geométrico, com respiro de 32 px.
 - Exportação Light continua alinhada ao preview.
 - Nomes de arquivo, schemas, IndexedDB, JSON, templates e Brand Pack foram preservados.
 - A validação cobre dimensões nativas dos três formatos e centralização do palco.

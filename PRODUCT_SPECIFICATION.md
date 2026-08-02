@@ -1,8 +1,8 @@
-﻿# Product Specification — RanTech Content Studio
+# Product Specification — RanTech Content Studio
 
 ## Estado
 
-Fonte vigente do produto em `v1.1.4`, atualizada em 02/08/2026. O comportamento confirmado no código prevalece até uma mudança aprovada.
+Fonte vigente do produto em `v1.1.5`, atualizada em 02/08/2026. O comportamento confirmado no código prevalece até uma mudança aprovada.
 
 ## Visão
 
@@ -45,7 +45,7 @@ IA, backend, login, cloud sync, colaboração, analytics, agendamento, publicaç
 
 ## Encerramento da V1.1
 
-A V1.1.4 corrigiu a captura nativa e o posicionamento do canvas. Permanecem como manutenção futura encoding e responsividade dos painéis.
+A V1.1.4 corrigiu a captura nativa; a V1.1.5 corrigiu o posicionamento real do canvas. Permanecem como manutenção futura encoding e responsividade dos painéis.
 
 ---
 

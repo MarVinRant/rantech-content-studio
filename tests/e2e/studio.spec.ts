@@ -111,7 +111,7 @@ test('Brand System, tema claro e responsividade',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.goto('/');
  await expect(page.locator('img.app-brand')).toHaveAttribute('src','/brand/logo-horizontal-dark.svg');
- await expect(page.getByText('v1.1.4')).toBeVisible();
+ await expect(page.getByText('v1.1.5')).toBeVisible();
  await page.getByRole('button',{name:'Criar projeto'}).click();
  const dialog=page.getByRole('dialog',{name:'Criar projeto'});
  await dialog.getByLabel(/Nome do projeto/).fill('Validação de marca');
@@ -120,6 +120,7 @@ test('Brand System, tema claro e responsividade',async({page})=>{
  await page.getByRole('button',{name:'Ajustar à tela'}).click();
  await expect.poll(()=>page.locator('.preview-stage').evaluate(stage=>getComputedStyle(stage).paddingTop)).toBe('32px');
  await expect.poll(()=>page.locator('.preview-stage').evaluate(stage=>Math.abs(stage.scrollTop-Math.max(0,(stage.scrollHeight-stage.clientHeight)/2))<1)).toBeTruthy();
+ await expect.poll(()=>page.locator('.canvas-scaler').evaluate((canvas)=>{const stage=canvas.parentElement!;const canvasRect=canvas.getBoundingClientRect();const stageRect=stage.getBoundingClientRect();return Math.abs((canvasRect.left+canvasRect.width/2)-(stageRect.left+stageRect.width/2))<1&&Math.abs((canvasRect.top+canvasRect.height/2)-(stageRect.top+stageRect.height/2))<1})).toBeTruthy();
  await expect(page.getByTestId('social-canvas')).toHaveClass(/theme-light/);
  await expect(page.getByTestId('social-canvas').locator('img.brand-logo')).toHaveAttribute('src','/brand/logo-horizontal-dark.svg');
  await page.getByLabel('Tema').selectOption('navy');

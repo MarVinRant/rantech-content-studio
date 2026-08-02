@@ -6,13 +6,10 @@ Orientativo, auditado em 30/07/2026. Itens futuros dependem de aprovação de Sp
 
 Concluída pelas Sprints 1, 2 e 3: biblioteca, editor, Brand Pack, temas, templates, IndexedDB, JSON, PNG, ZIP, fullscreen, zoom e testes.
 
-### Patch recomendado V1.1.4
+### Patch V1.1.4 — concluído em 02/08/2026
 
-- Corrigir encoding de Comparação.
-- Corrigir painéis responsivos e ações mobile.
-- Alinhar o E2E à versão lançada.
-- Remover screenshots residuais de `tests/e2e`.
-- Bloquear interações conflitantes durante ZIP.
+- Concluídos: captura nativa PNG/ZIP, centralização do canvas, margem de 32 px e expectativa E2E de versão.
+- Permanecem para manutenção futura: encoding de Comparação, painéis responsivos, screenshots residuais em `tests/e2e` e bloqueio de interações durante ZIP.
 
 Não deve adicionar funcionalidades.
 

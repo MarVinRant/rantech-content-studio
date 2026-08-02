@@ -1,8 +1,8 @@
-# Product Specification — RanTech Content Studio
+﻿# Product Specification — RanTech Content Studio
 
 ## Estado
 
-Fonte vigente do produto em `v1.1.3`, auditada em 30/07/2026. O comportamento confirmado no código prevalece até uma mudança aprovada.
+Fonte vigente do produto em `v1.1.4`, atualizada em 02/08/2026. O comportamento confirmado no código prevalece até uma mudança aprovada.
 
 ## Visão
 
@@ -15,7 +15,9 @@ Ferramenta interna, local-first e orientada por templates para a equipe RanTech 
 - Dez famílias: capa, educacional, checklist, processo/roadmap, oferta, comparação, case, mockup, diagrama e CTA.
 - Tema Navy ou Light por tela, conteúdo estruturado e upload quando aplicável.
 - Entre 1 e 10 telas por projeto; não há mínimos diferentes por tipo.
-- Zoom, ajuste à tela, fullscreen, IndexedDB, JSON, PNG e ZIP.
+- Zoom, ajuste à tela e fullscreen com canvas centralizado e respiro mínimo de 32 px.
+- IndexedDB, JSON, PNG e ZIP.
+- PNG e ZIP exportam nas dimensões nativas do formato, sem herdar a escala visual do editor.
 
 ## Contratos
 
@@ -40,11 +42,11 @@ IA, backend, login, cloud sync, colaboração, analytics, agendamento, publicaç
 - Painéis não reabrem corretamente abaixo de 1050 px.
 - Ações secundárias ficam indisponíveis abaixo de 720 px.
 - O rótulo Comparação contém encoding incorreto em `src/templates.tsx`.
-- Um E2E espera `v1.2.0`, embora a versão correta seja `1.1.3`.
 
 ## Encerramento da V1.1
 
-Recomenda-se patch V1.1.4 para encoding, responsividade e expectativa de versão, sem ampliar escopo.
+A V1.1.4 corrigiu a captura nativa e o posicionamento do canvas. Permanecem como manutenção futura encoding e responsividade dos painéis.
+
 ---
 
 [Índice geral](DOCUMENTATION_INDEX.md) · [Especificação](PRODUCT_SPECIFICATION.md) · [Regras](PRODUCT_RULES.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Decisões técnicas](TECHNICAL_DECISIONS.md)

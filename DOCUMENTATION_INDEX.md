@@ -1,6 +1,6 @@
 # Índice geral da documentação — RanTech Content Studio
 
-> Fonte de entrada oficial do projeto. Última consolidação: 30/07/2026. Versão técnica documentada: `1.1.3`.
+> Fonte de entrada oficial do projeto. Última consolidação: 30/07/2026. Versão técnica documentada: `1.1.4`.
 
 ## Comece aqui
 
@@ -10,7 +10,7 @@ Para entender o projeto por completo, leia nesta ordem:
 
 1. [README](README.md) — execução, funcionamento e mapa técnico.
 2. [Product Rules](PRODUCT_RULES.md) — regras que nenhuma implementação pode violar.
-3. [Product Specification](PRODUCT_SPECIFICATION.md) — escopo e comportamento real da V1.1.3.
+3. [Product Specification](PRODUCT_SPECIFICATION.md) — escopo e comportamento real da V1.1.4.
 4. [Project Memory](PROJECT_MEMORY.md) — evolução e decisões preservadas.
 5. [Status](STATUS.md) — estado entregue e pendências conhecidas.
 6. [Technical Decisions](TECHNICAL_DECISIONS.md) — arquitetura, exportação, performance e riscos.
@@ -22,7 +22,7 @@ Tempo estimado da trilha principal: 20–30 minutos.
 ## Verdade atual em um minuto
 
 - Release: V1.1, formada pelas Sprints 1, 2 e 3.
-- Versão técnica: `1.1.3`; V1.2 está reservada para Product Experience.
+- Versão técnica: `1.1.4`; V1.2 está reservada para Product Experience.
 - Produto: interno, de rota única, local-first e sem serviços remotos.
 - Domínio: Post, Carrossel e Story; três formatos; dez templates; 1–10 telas.
 - Persistência: IndexedDB, schema de projeto `1`; JSON para portabilidade.

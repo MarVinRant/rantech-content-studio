@@ -1,4 +1,4 @@
-# Project Memory — RanTech Content Studio
+﻿# Project Memory — RanTech Content Studio
 
 Memória curta das decisões que não devem depender de conversas. Detalhes técnicos ficam em `TECHNICAL_DECISIONS.md`; entregas, em `CHANGELOG.md`.
 
@@ -9,7 +9,8 @@ Memória curta das decisões que não devem depender de conversas. Detalhes téc
 - Sprint 2: Brand Pack oficial, temas e componentes visuais integrados.
 - Sprint 3: estabilidade, testes, nomenclatura PNG e ZIP local.
 - Sprints 1, 2 e 3 formam V1.1. Sprint 2 nunca constituiu V1.2.
-- Versão vigente: `1.1.3`. V1.2 está reservada para Product Experience.
+- V1.1.4: PNG/ZIP desvinculados da escala do editor; canvas centralizado com respiro de 32 px.
+- Versão vigente: `1.1.4`. V1.2 está reservada para Product Experience.
 
 ## Decisões permanentes
 
@@ -20,15 +21,18 @@ Memória curta das decisões que não devem depender de conversas. Detalhes téc
 - Brand Pack oficial em `public/brand`.
 - Segoe UI com fallbacks é a tipografia implementada.
 
-## Estado auditado em 30/07/2026
+## Estado auditado em 02/08/2026
 
-- Código e produto indicam `1.1.3`; um E2E ainda exige `v1.2.0`.
+- Código, interface e documentação indicam `1.1.4`.
+- A captura neutraliza a transformação visual apenas no clone de exportação.
+- A área de preview e fullscreen se recentraliza após mudança de zoom, tela ou modo.
 - Existe mojibake em “Comparação” em `templates.tsx`.
 - Painéis responsivos não reabrem devido à regra CSS.
 - Quatorze PNGs permanecem em `tests/e2e` sem referência ativa.
 - Cobertura percentual não é medida.
 
 São fatos conhecidos, não autorização para mudança automática.
+
 ---
 
 [Índice geral](DOCUMENTATION_INDEX.md) · [Especificação](PRODUCT_SPECIFICATION.md) · [Regras](PRODUCT_RULES.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Decisões técnicas](TECHNICAL_DECISIONS.md)

@@ -42,7 +42,10 @@ test('salva, reabre, pesquisa, filtra e duplica projeto',async({page})=>{
  await dialog.getByRole('button',{name:'Criar projeto'}).click();
  const postDownload=page.waitForEvent('download');
  await page.getByRole('button',{name:'Exportar PNG'}).click();
- await postDownload;
+ const postPng=await postDownload;
+ const postPngBytes=await readFile((await postPng.path())!);
+ expect(postPngBytes.readUInt32BE(16)).toBe(1080);
+ expect(postPngBytes.readUInt32BE(20)).toBe(1350);
  await page.getByRole('button',{name:'Salvar'}).click();
  await expect(page.getByText('Projeto salvo.')).toBeVisible();
  await page.reload();
@@ -108,12 +111,15 @@ test('Brand System, tema claro e responsividade',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.goto('/');
  await expect(page.locator('img.app-brand')).toHaveAttribute('src','/brand/logo-horizontal-dark.svg');
- await expect(page.getByText('v1.2.0')).toBeVisible();
+ await expect(page.getByText('v1.1.4')).toBeVisible();
  await page.getByRole('button',{name:'Criar projeto'}).click();
  const dialog=page.getByRole('dialog',{name:'Criar projeto'});
  await dialog.getByLabel(/Nome do projeto/).fill('Validação de marca');
  await dialog.getByRole('button',{name:'Claro'}).click();
  await dialog.getByRole('button',{name:'Criar projeto'}).click();
+ await page.getByRole('button',{name:'Ajustar à tela'}).click();
+ await expect.poll(()=>page.locator('.preview-stage').evaluate(stage=>getComputedStyle(stage).paddingTop)).toBe('32px');
+ await expect.poll(()=>page.locator('.preview-stage').evaluate(stage=>Math.abs(stage.scrollTop-Math.max(0,(stage.scrollHeight-stage.clientHeight)/2))<1)).toBeTruthy();
  await expect(page.getByTestId('social-canvas')).toHaveClass(/theme-light/);
  await expect(page.getByTestId('social-canvas').locator('img.brand-logo')).toHaveAttribute('src','/brand/logo-horizontal-dark.svg');
  await page.getByLabel('Tema').selectOption('navy');

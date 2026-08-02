@@ -1,39 +1,27 @@
-# Release Notes — v1.1.3
+﻿# Release Notes — v1.1.4
 
-A Sprint 3 encerrou a implementação da linha V1.1 com foco em estabilidade e preparação para V1.2 Product Experience.
+Patch de estabilidade para eliminar o recorte manual após exportação e tornar a edição visualmente previsível.
 
-## Destaques
+## Corrigido
 
-- Preview e PNG Light usam a mesma superfície.
-- Carrosséis e stories podem ser baixados em ZIP.
-- Arquivos seguem nomenclatura previsível.
-- Foram adicionados testes para as dez famílias e fluxos críticos.
-- Lint e auditoria de dependências entraram no processo.
+- PNG individual e arquivos dentro do ZIP passam a sair no tamanho nativo do formato, sem a escala reduzida do editor.
+- O canvas permanece centralizado na área de edição, com 32 px de respiro superior e inferior.
+- “Ajustar à tela”, alteração de zoom, troca de tela e fullscreen recalculam a posição do canvas.
 
-## Performance
+## Compatibilidade
 
-O ZIP foi implementado sem dependência de runtime. O incremento medido foi inferior a 1 kB gzip. Não houve divisão de código porque o produto possui rota única e bundle principal pequeno.
+Nenhum schema, projeto existente, template, ativo de marca, JSON, nomenclatura de arquivo ou estrutura ZIP foi alterado.
 
-## Limitações
+## Limitações conhecidas
 
-- ZIP armazena PNGs sem recompressão e acumula capturas em memória.
-- Imagens continuam como Data URLs no IndexedDB.
-- A captura depende do navegador e das fontes do sistema.
-- O domínio aceita 1–10 telas para qualquer tipo; limites específicos não são impostos.
-- Não há cobertura percentual nem comparação visual por baseline.
-- Não existem IA, backend, autenticação, analytics ou publicação social.
+- O rótulo Comparação ainda possui problema de encoding.
+- Painéis laterais continuam com limitação responsiva abaixo de 1050 px.
+- Não há cobertura percentual ou regressão visual por baseline.
 
-## Pendências pós-release
+## Próximo passo
 
-- Encoding incorreto no rótulo Comparação.
-- Painéis não reabrem corretamente abaixo de 1050 px.
-- Um E2E espera `v1.2.0`, em desacordo com `1.1.3`.
+A V1.2 permanece reservada para Product Experience, conforme `ROADMAP.md` e `BACKLOG.md`.
 
-São candidatas a V1.1.4 e não representam novas funcionalidades.
-
-## V1.2
-
-Product Experience deve respeitar `PRODUCT_RULES.md`, `ROADMAP.md` e `TECHNICAL_DECISIONS.md`, preservando o núcleo local-first.
 ---
 
-[Índice geral](DOCUMENTATION_INDEX.md) · [Especificação](PRODUCT_SPECIFICATION.md) · [Regras](PRODUCT_RULES.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Decisões técnicas](TECHNICAL_DECISIONS.md)
+[Índice geral](DOCUMENTATION_INDEX.md) · [Especificação](PRODUCT_SPECIFICATION.md) · [Status](STATUS.md) · [Changelog](CHANGELOG.md)

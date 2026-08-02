@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.4 — 2026-08-02
+
+### Corrigido
+
+- Exportação PNG e ZIP não herdam mais a transformação de zoom do preview.
+- Canvas centralizado na área de edição e fullscreen, com respiro de 32 px.
+- “Ajustar à tela” reserva o espaço do canvas e o reposiciona ao trocar tela ou zoom.
+- Teste E2E de versão alinhado à versão visível do produto.
+
+### Validado
+
+- Captura nativa em feed vertical, quadrado e story.
+- Centralização do palco e padding de 32 px.
+
+### Preservado
+
+- Schemas, IndexedDB, JSON, templates, Brand Pack, nomes de arquivo e estrutura ZIP.
+
 ## Não lançado — documentação — 2026-07-30
 
 - Criadas fontes canônicas de especificação, memória, regras, roadmap e manutenção.

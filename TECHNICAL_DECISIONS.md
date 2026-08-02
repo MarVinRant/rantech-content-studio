@@ -51,3 +51,8 @@ Há foco visível, labels, nomes acessíveis, Escape no fullscreen e movimento r
 ---
 
 [Índice geral](DOCUMENTATION_INDEX.md) · [Especificação](PRODUCT_SPECIFICATION.md) · [Regras](PRODUCT_RULES.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Decisões técnicas](TECHNICAL_DECISIONS.md)
+## Patch V1.1.4 — captura e viewport
+
+A transformação CSS de zoom pertence ao editor e não ao artefato final. `captureNode` neutraliza `transform` apenas no clone criado por `html-to-image`; `SocialCanvas` continua sendo a mesma árvore para preview, PNG e ZIP.
+
+O palco do editor e o fullscreen usam centralização flexível, padding de 32 px e recentralização da área rolável quando a tela, o zoom ou o modo fullscreen mudam. O cálculo de “Ajustar à tela” reserva esse respiro vertical.

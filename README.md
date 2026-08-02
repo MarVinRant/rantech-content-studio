@@ -75,7 +75,7 @@ A arquitetura preserva contratos importantes:
 
 ## Estado atual
 
-O produto está na versão técnica `1.1.3` e já se encontra publicado para uso e validação.
+O produto está na versão técnica `1.1.4` e já se encontra publicado para uso e validação.
 
 Esta versão é funcional, mas ainda possui pendências conhecidas documentadas em [STATUS.md](STATUS.md), incluindo correções de encoding e responsividade previstas para o patch `1.1.4`. A intenção é mostrar o projeto como ele realmente é: um produto utilizável, com engenharia organizada e evolução transparente.
 
